@@ -55,6 +55,10 @@ model_exp$factor_names
 # 2) posterior-sample-based averaging of Shapley values
 plot( model_exp, average = "both" )
 
+fig_two <- plot( model_exp, average = "both" ) 
+fig_two$observation # (1) averaging across observations
+fig_two$post        # (2) averaging across posterior samples
+
 # Bar chart of mean absolute SHAP contributions
 # aggregated using both global criteria
 plot( model_exp, average = "both", type ="bar" )
@@ -84,3 +88,8 @@ waterfall_plot( model_exp, obs_num=100 )
 # the default value is TRUE, but for exporting figures to documents,
 # it is recommended to set this option to FALSE.
 decision_plot(model_exp, obs_num= 20:40, bar_default = FALSE )
+
+# ============================================================
+# Numerical summary of global explanations
+# ============================================================
+Explain_stats (model_exp, probs = 0.95)
